@@ -46,11 +46,12 @@
 }
 
 .hero {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background-color: #ffffff;
+  color: #2c3e50;
   padding: 4rem 2rem;
   border-radius: 1rem;
   margin-bottom: 3rem;
+  border: 1px solid #e0e0e0;
 }
 
 .hero h1 {

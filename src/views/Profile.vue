@@ -220,9 +220,10 @@ function handleSubmit() {
 }
 
 .avatar-section {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-color: #f8f9fa;
   padding: 2rem;
   text-align: center;
+  border-bottom: 1px solid #e0e0e0;
 }
 
 .avatar {
@@ -254,9 +255,9 @@ function handleSubmit() {
 }
 
 .change-avatar-btn {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: #3498db;
   color: white;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: none;
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
   cursor: pointer;
@@ -264,7 +265,7 @@ function handleSubmit() {
 }
 
 .change-avatar-btn:hover {
-  background-color: rgba(255, 255, 255, 0.3);
+  background-color: #2980b9;
 }
 
 .info-section {

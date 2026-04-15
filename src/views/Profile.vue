@@ -214,15 +214,16 @@ function handleSubmit() {
 }
 
 .stats-section {
-  background-color: #ffffff;
+  background-color: #f8fafc;
   padding: 1.5rem;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .stats-section h3 {
-  color: #2c3e50;
+  color: #1e293b;
   margin-bottom: 1rem;
   font-size: 1.1rem;
+  font-weight: 600;
 }
 
 .stats-grid {
@@ -235,33 +236,37 @@ function handleSubmit() {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 1rem;
-  background-color: #f8f9fa;
+  padding: 1.2rem;
+  background-color: #ffffff;
   border-radius: 0.8rem;
-  transition: transform 0.3s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .stat-item:hover {
   transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .stat-number {
-  font-size: 1.8rem;
+  font-size: 2rem;
   font-weight: bold;
-  color: #3498db;
+  color: #3b82f6;
 }
 
 .stat-label {
   font-size: 0.85rem;
-  color: #7f8c8d;
-  margin-top: 0.3rem;
+  color: #64748b;
+  margin-top: 0.5rem;
+  font-weight: 500;
 }
 
 .avatar-section {
-  background-color: #f0f4f8;
+  background-color: #f1f5f9;
   padding: 2rem;
   text-align: center;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .avatar {

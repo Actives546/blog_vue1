@@ -7,6 +7,24 @@
     
     <div class="profile-container">
       <div class="profile-card">
+        <div class="stats-section">
+          <h3>我的统计</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-number">{{ blogCount }}</span>
+              <span class="stat-label">博客总数</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">{{ publicBlogCount }}</span>
+              <span class="stat-label">公开博客</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">{{ privateBlogCount }}</span>
+              <span class="stat-label">私人博客</span>
+            </div>
+          </div>
+        </div>
+        
         <div class="avatar-section">
           <div class="avatar">
             <div class="avatar-placeholder" v-if="!userInfo.avatar">
@@ -69,24 +87,6 @@
               </button>
             </div>
           </form>
-        </div>
-      </div>
-      
-      <div class="stats-card">
-        <h3>我的统计</h3>
-        <div class="stats-grid">
-          <div class="stat-item">
-            <span class="stat-number">{{ blogCount }}</span>
-            <span class="stat-label">博客总数</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">{{ publicBlogCount }}</span>
-            <span class="stat-label">公开博客</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">{{ privateBlogCount }}</span>
-            <span class="stat-label">私人博客</span>
-          </div>
         </div>
       </div>
     </div>
@@ -181,7 +181,7 @@ function handleSubmit() {
 
 <style scoped>
 .profile {
-  max-width: 900px;
+  max-width: 700px;
   margin: 0 auto;
 }
 
@@ -201,15 +201,9 @@ function handleSubmit() {
 }
 
 .profile-container {
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 2rem;
-}
-
-@media (min-width: 768px) {
-  .profile-container {
-    grid-template-columns: 2fr 1fr;
-  }
 }
 
 .profile-card {
@@ -219,8 +213,52 @@ function handleSubmit() {
   overflow: hidden;
 }
 
-.avatar-section {
+.stats-section {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.stats-section h3 {
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
   background-color: #f8f9fa;
+  border-radius: 0.8rem;
+  transition: transform 0.3s;
+}
+
+.stat-item:hover {
+  transform: translateY(-3px);
+}
+
+.stat-number {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #3498db;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #7f8c8d;
+  margin-top: 0.3rem;
+}
+
+.avatar-section {
+  background-color: #f0f4f8;
   padding: 2rem;
   text-align: center;
   border-bottom: 1px solid #e0e0e0;
@@ -233,7 +271,7 @@ function handleSubmit() {
   border-radius: 50%;
   overflow: hidden;
   border: 4px solid white;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 .avatar-placeholder {
@@ -242,8 +280,8 @@ function handleSubmit() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #ecf0f1;
-  color: #7f8c8d;
+  background-color: #ffffff;
+  color: #3498db;
   font-size: 3rem;
   font-weight: bold;
 }
@@ -270,6 +308,7 @@ function handleSubmit() {
 
 .info-section {
   padding: 2rem;
+  background-color: #ffffff;
 }
 
 .profile-form {
@@ -291,30 +330,34 @@ function handleSubmit() {
 
 .form-input {
   padding: 0.8rem 1rem;
-  border: 1px solid #bdc3c7;
+  border: 1px solid #d1d5db;
   border-radius: 0.5rem;
   font-size: 1rem;
   transition: border-color 0.3s;
+  background-color: #fafbfc;
 }
 
 .form-input:focus {
   outline: none;
   border-color: #3498db;
+  background-color: #ffffff;
 }
 
 .form-textarea {
   padding: 0.8rem 1rem;
-  border: 1px solid #bdc3c7;
+  border: 1px solid #d1d5db;
   border-radius: 0.5rem;
   font-size: 1rem;
   font-family: inherit;
   resize: vertical;
   transition: border-color 0.3s;
+  background-color: #fafbfc;
 }
 
 .form-textarea:focus {
   outline: none;
   border-color: #3498db;
+  background-color: #ffffff;
 }
 
 .form-hint {
@@ -326,9 +369,10 @@ function handleSubmit() {
 .static-info {
   margin: 0;
   padding: 0.8rem 1rem;
-  background-color: #ecf0f1;
+  background-color: #f8f9fa;
   border-radius: 0.5rem;
   color: #7f8c8d;
+  border: 1px solid #e9ecef;
 }
 
 .error-message {
@@ -346,17 +390,18 @@ function handleSubmit() {
 
 .reset-btn {
   padding: 0.8rem 1.5rem;
-  background-color: #ecf0f1;
-  color: #2c3e50;
-  border: none;
+  background-color: #f1f3f5;
+  color: #495057;
+  border: 1px solid #dee2e6;
   border-radius: 0.5rem;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition: all 0.3s;
 }
 
 .reset-btn:hover {
-  background-color: #bdc3c7;
+  background-color: #e9ecef;
+  border-color: #ced4da;
 }
 
 .save-btn {
@@ -375,56 +420,24 @@ function handleSubmit() {
   background-color: #2980b9;
 }
 
-.stats-card {
-  background: white;
-  padding: 1.5rem;
-  border-radius: 1rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  height: fit-content;
-}
-
-.stats-card h3 {
-  color: #2c3e50;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid #ecf0f1;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
-
-@media (min-width: 768px) {
+@media (max-width: 480px) {
   .stats-grid {
     grid-template-columns: 1fr;
+    gap: 0.8rem;
   }
-}
-
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1rem;
-  background-color: #f8f9fa;
-  border-radius: 0.8rem;
-  transition: transform 0.3s;
-}
-
-.stat-item:hover {
-  transform: translateY(-3px);
-}
-
-.stat-number {
-  font-size: 2rem;
-  font-weight: bold;
-  color: #3498db;
-}
-
-.stat-label {
-  font-size: 0.9rem;
-  color: #7f8c8d;
-  margin-top: 0.3rem;
+  
+  .stat-item {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
+  }
+  
+  .stat-number {
+    font-size: 1.5rem;
+  }
+  
+  .stat-label {
+    margin-top: 0;
+  }
 }
 </style>
